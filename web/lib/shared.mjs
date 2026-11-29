@@ -52,7 +52,7 @@ export const isWholeSite = (site, picked, screens) => {
  * @param {Array<{id:string,code:string,device:string}>} args.picked
  * @param {{symptoms:string[],checks:string[],notes:string,job?:string,photos:string[]}} args.form
  * @param {{name:string,phone:string}} args.tech
- * @param {{network:string,org:string,channel:string,raisedBy:string}} args.meta  from ticketMeta() in portals.mjs
+ * @param {{network:string,org:string,channel:string,raisedBy:string,note?:string}} args.meta  from ticketMeta() in portals.mjs
  * @param {Array<object>} args.screens  every screen at the site (for the whole-site rule)
  * @param {Record<string,{id:string,name:string}>} [args.related]  open ticket per screen id, from the server
  */
@@ -66,6 +66,7 @@ export function buildTickets({ site, picked, form, tech, meta, screens, related 
       dup ? `Possible duplicate of ${dup.name}.` : '',
       p1 ? `Whole site affected: all ${picked.length} screens reported in one submission.` : (rest.length ? `Reported with ${rest.join(', ')} in the same submission.` : ''),
       i > 0 && form.photos.length ? `Photos attached to ${first.device}.` : '',
+      meta.note,
       form.notes,
     ].filter(Boolean);
     const cols = {

@@ -33,9 +33,10 @@ export const raisedBy = (name, role, banner) =>
   `${name} (${role.id === 'clarksons' ? 'Clarksons' : role.id === 'store' ? `${banner.name} store` : `${banner.name} head office`})`;
 
 // Ticket fields that depend on who raised it and for which banner.
+// Head office is not at the store: they declare the checks on behalf of store staff, and the ticket says so.
 export const ticketMeta = (name, roleId, bannerId) => {
   const role = ROLES[roleId], banner = BANNERS[bannerId];
-  return { network: banner.network, org: role.org, channel: role.channel, raisedBy: raisedBy(name, role, banner) };
+  return { network: banner.network, org: role.org, channel: role.channel, raisedBy: raisedBy(name, role, banner), note: role.onSite ? '' : 'Checks done by store staff, declared by head office.' };
 };
 
 // What the browser is allowed to know about its own portal. logos: banner id -> public path, when a logo file exists.

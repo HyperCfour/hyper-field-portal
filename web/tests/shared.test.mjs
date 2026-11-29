@@ -88,11 +88,13 @@ test('portals: every portal points at known banners and roles, with unique slugs
 });
 
 test('portals: ticket fields follow who raised it and for which banner', () => {
-  assert.deepEqual(ticketMeta('Sam Owner', 'store', 'foursquare'), { network: 'Foursquare', org: 'Store', channel: 'QR / web form', raisedBy: 'Sam Owner (Foursquare store)' });
-  assert.deepEqual(ticketMeta('Sam Buyer', 'head-office', 'rebel-sport'), { network: 'Rebel Sport', org: 'Client', channel: 'QR / web form', raisedBy: 'Sam Buyer (Rebel Sport head office)' });
+  assert.deepEqual(ticketMeta('Sam Owner', 'store', 'foursquare'), { network: 'Foursquare', org: 'Store', channel: 'QR / web form', raisedBy: 'Sam Owner (Foursquare store)', note: '' });
+  assert.deepEqual(ticketMeta('Sam Buyer', 'head-office', 'rebel-sport'), { network: 'Rebel Sport', org: 'Client', channel: 'QR / web form', raisedBy: 'Sam Buyer (Rebel Sport head office)', note: 'Checks done by store staff, declared by head office.' });
   const t = buildTickets({ site, picked: live.slice(0, 1), form, tech, meta: ticketMeta('Sam Owner', 'store', 'liquorland'), screens });
   assert.equal(t[0].cols.net_ref.label, 'Liquorland');
   assert.equal(t[0].cols.raised_org.label, 'Store');
+  const ho = buildTickets({ site, picked: live.slice(0, 1), form: { ...form, photos: [] }, tech, meta: ticketMeta('Sam Buyer', 'head-office', 'briscoes'), screens });
+  assert.equal(ho[0].cols.description.text, 'Checks done by store staff, declared by head office.\nNo network light.');
 });
 
 test('portals: the browser only gets its own portal, without register groups or board labels', () => {

@@ -11,6 +11,6 @@ export const ROLES: Record<string, Role>;
 export const PORTALS: PortalConfig[];
 export function getPortal(slug: string): PortalConfig | null;
 export function raisedBy(name: string, role: Role, banner: Banner): string;
-export function ticketMeta(name: string, roleId: string, bannerId: string): { network: string; org: string; channel: string; raisedBy: string };
+export function ticketMeta(name: string, roleId: string, bannerId: string): { network: string; org: string; channel: string; raisedBy: string; note: string };
 export function publicPortal(portal: PortalConfig, logos?: Record<string, string>): PublicPortal;
 export function codeEnvName(slug: string): string;
